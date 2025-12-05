@@ -1,3 +1,4 @@
+/* ---------- RESET ---------- */
 * {
     box-sizing: border-box;
 }
@@ -5,102 +6,174 @@
 body {
     font-family: "Karla", sans-serif;
     margin: 0;
+    background: linear-gradient(135deg, #2a0845, #6441A5);
+    min-height: 100vh;
+    padding: 0;
 }
 
-main {
-    margin-inline: auto;
-    padding: 36px;
-    max-width: 600px;
-}
-
+/* ---------- HEADER ---------- */
 .header {
     display: flex;
     align-items: center;
-    height: 65px;
-    background: linear-gradient(90deg, #672280 1.18%, #A626D3 100%);
+    height: 70px;
+    background: linear-gradient(90deg, #6D28D9 10%, #9D4EDD 100%);
     color: white;
-    padding: 20px;
+    padding: 18px 25px;
+    gap: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.25);
 }
 
 .header > img {
-    height: 100%;
-    margin-right: 6px;
+    height: 85%;
+    filter: drop-shadow(0 3px 4px rgba(0,0,0,0.3));
 }
 
 .header > h1 {
-    font-size: 1.25rem;
-    margin-right: auto;
+    font-size: 1.7rem;
+    margin: 0;
+    font-weight: 700;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
 }
 
+/* ---------- MAIN WRAPPER ---------- */
+main {
+    margin-inline: auto;
+    padding: 36px 16px;
+    max-width: 700px;
+    width: 100%;
+}
+
+/* ---------- FORM ---------- */
 .form {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(12px);
+    padding: 22px;
+    border-radius: 12px;
     display: grid;
     grid-template: auto auto / 1fr 1fr;
-    gap: 17px;
-    margin-bottom: 17px;
+    gap: 20px;
+    margin-bottom: 35px;
+    box-shadow: 0px 5px 18px rgba(0,0,0,0.25);
+    animation: fadeIn 0.6s ease;
+}
+
+label {
+    display: flex;
+    flex-direction: column;
+    color: white;
+    font-weight: 600;
+    letter-spacing: .5px;
+    font-size: 0.9rem;
 }
 
 .form input {
     width: 100%;
-    margin-top: 5px;
-    border-radius: 5px;
-    border: 1px solid #D5D4D8;
-    text-indent: 5px;
+    margin-top: 6px;
+    border-radius: 8px;
+    border: none;
+    padding: 12px;
+    font-size: 1rem;
+    background: rgba(255,255,255,0.85);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    transition: 0.2s ease;
 }
 
+.form input:focus {
+    outline: 2px solid #A52AF5;
+    box-shadow: 0px 0px 10px rgba(150, 0, 255, 0.5);
+}
+
+/* ---------- BUTTON ---------- */
 .form button {
     grid-column: 1 / -1;
-    border-radius: 5px;
-    background: linear-gradient(90.41deg, #711F8D 1.14%, #A818DA 100%);
+    border-radius: 10px;
+    background: linear-gradient(90deg, #7928CA 5%, #FF0080 100%);
     color: white;
     border: none;
     cursor: pointer;
+    font-size: 1.1rem;
+    font-weight: 700;
+    padding: 14px;
+    transition: transform .2s ease, box-shadow .2s ease;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
 }
 
-.form input, .form button {
-    min-height: 40px;
-    font-family: "Karla", sans-serif;
+.form button:hover {
+    transform: scale(1.04);
 }
 
+.form button:active {
+    transform: scale(0.96);
+}
+
+/* ---------- MEME DISPLAY ---------- */
 .meme {
     position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
+    max-width: 650px;
+    margin: 0 auto;
+    animation: zoomIn 0.4s ease;
 }
 
 .meme > img {
-    max-width: 100%;
-    height: auto;
-    border-radius: 3px;
+    width: 100%;
+    border-radius: 10px;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.35);
 }
 
+/* ---------- MEME TEXT ---------- */
 .meme span {
     position: absolute;
-    text-align: center;
-    margin-block: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
     padding-inline: 5px;
-    font-family: impact, sans-serif;
-    font-size: 2rem;
-    text-transform: uppercase;
-    color: white;
-    letter-spacing: 1px;
-    text-shadow:
-        2px 2px 0 #000,
-        -2px -2px 0 #000,
-        2px -2px 0 #000,
-        -2px 2px 0 #000,
-        0 2px 0 #000,
-        2px 0 0 #000,
-        0 -2px 0 #000,
-        -2px 0 0 #000,
-        2px 2px 5px #000;
-}
+    text-align: center;
 
-.bottom {
-    bottom: 0;
+    font-family: impact, sans-serif;
+    font-size: 2.2rem;
+    color: white;
+    text-transform: uppercase;
+
+    /* Classic meme stroke */
+    text-shadow:
+        3px 3px 0 #000,
+        -3px -3px 0 #000,
+        3px -3px 0 #000,
+        -3px 3px 0 #000;
+
+    letter-spacing: 2px;
 }
 
 .top {
-    top: 0;
+    top: 10px;
+}
+
+.bottom {
+    bottom: 10px;
+}
+
+/* ---------- ANIMATIONS ---------- */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes zoomIn {
+    from { opacity: 0; transform: scale(0.85); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 600px) {
+    .meme span {
+        font-size: 1.6rem;
+    }
+
+    .form {
+        padding: 16px;
+    }
+
+    .form input {
+        padding: 10px;
+    }
 }
